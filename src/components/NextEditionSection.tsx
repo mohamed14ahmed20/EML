@@ -1,5 +1,6 @@
 import { Bdi } from './Bdi';
 import { SectionLabel } from './SectionLabel';
+import { VideoPlayer } from './VideoPlayer';
 
 export function NextEditionSection() {
   return (
@@ -30,14 +31,12 @@ export function NextEditionSection() {
 
           {/* Left column (end in RTL): 9:16 portrait tournament ad video */}
           <div className="md:col-span-5 flex justify-center md:justify-end">
-            <div className="w-full max-w-[300px] sm:max-w-[320px] aspect-[9/16] rounded-[var(--radius)] overflow-hidden border border-[var(--line)] bg-[var(--ink)]">
-              <video
-                src="/video/EML%20NEW%20ADV4.mp4#t=5"
-                controls
-                playsInline
-                preload="metadata"
-                aria-label="إعلان بطولة EML"
-                className="w-full h-full object-cover block"
+            <div className="w-full max-w-[300px] sm:max-w-[320px]">
+              <VideoPlayer
+                src="/video/EML%20NEW%20ADV4.mp4"
+                ariaLabel="إعلان بطولة EML"
+                aspectClassName="aspect-[9/16]"
+                previewTime={5}
               />
             </div>
           </div>
