@@ -1,4 +1,4 @@
-import { FOOTER_LINKS } from '../data/tournament';
+import { FOOTER_LINKS, getWhatsAppUrl, RESERVATION_NUMBERS } from '../data/tournament';
 import { Bdi } from './Bdi';
 import { PixelFootballer } from './PixelFootballer';
 
@@ -20,7 +20,19 @@ export function Footer() {
 
           <div className="md:col-span-4 flex flex-col gap-2 font-meta-ar text-[var(--paper)]/85">
             <span>[عنوان الملعب]</span>
-            <span>[رقم الواتساب]</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              {RESERVATION_NUMBERS.map((num) => (
+                <a
+                  key={num.id}
+                  href={getWhatsAppUrl(num.e164)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-meta-mono text-[12px] text-[var(--paper)] hover:text-[var(--accent)] transition-colors duration-200"
+                >
+                  <Bdi>{num.display}</Bdi>
+                </a>
+              ))}
+            </div>
           </div>
 
           <nav

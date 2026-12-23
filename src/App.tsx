@@ -1,3 +1,4 @@
+import { BestGoalsSection } from './components/BestGoalsSection';
 import { CategoriesSection } from './components/CategoriesSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -22,6 +23,7 @@ export function App() {
         <RulesSection />
         <RoadSection />
         <PrizesSection />
+        <BestGoalsSection />
         <OneLineSection />
         <RegisterSection />
       </main>

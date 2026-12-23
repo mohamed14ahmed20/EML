@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { ArrowLeft } from 'lucide-react';
-import { NAV_LINKS } from '../data/tournament';
+import { getWhatsAppUrl, NAV_LINKS, RESERVATION_NUMBERS } from '../data/tournament';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -51,7 +51,9 @@ export function Navbar() {
           </nav>
 
           <a
-            href="#register"
+            href={getWhatsAppUrl(RESERVATION_NUMBERS[0].e164)}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 bg-[var(--accent)] text-[var(--on-accent)] rounded-full ps-4 pe-1.5 py-1.5 font-display font-bold text-[13px] leading-none hover:opacity-90 transition-opacity duration-200"
           >
             <span>سجل فريقك</span>

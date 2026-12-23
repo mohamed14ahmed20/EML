@@ -8,7 +8,7 @@ export function Hero() {
   return (
     <section className="relative bg-[var(--ink)] overflow-hidden min-h-[clamp(560px,80vh,860px)] flex flex-col justify-between">
       {/* Full-bleed key photograph settling from scale 1.04 over 1.3s */}
-      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div className="absolute inset-0 overflow-hidden -scale-x-100" aria-hidden="true">
         <motion.img
           src="/images/hero.jpg"
           alt=""

@@ -1,5 +1,23 @@
 export const EML_EASE = [0.22, 1, 0.36, 1] as const;
 
+export interface ContactNumber {
+  id: string;
+  display: string;
+  e164: string;
+}
+
+export const RESERVATION_NUMBERS: ContactNumber[] = [
+  { id: 'primary', display: '0155 114 6629', e164: '201551146629' },
+  { id: 'secondary', display: '0112 672 3380', e164: '201126723380' },
+];
+
+const WHATSAPP_RESERVE_TEXT =
+  'أهلاً، عايزين نحجز مكان لفريقنا في بطولة EML.';
+
+export function getWhatsAppUrl(e164: string): string {
+  return `https://wa.me/${e164}?text=${encodeURIComponent(WHATSAPP_RESERVE_TEXT)}`;
+}
+
 export interface CategoryItem {
   id: string;
   title: string;
