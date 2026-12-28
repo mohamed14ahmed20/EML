@@ -19,7 +19,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4 flex flex-col gap-2 font-meta-ar text-[var(--paper)]/85">
-            <span>[عنوان الملعب]</span>
+            <span>Champions Arena</span>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               {RESERVATION_NUMBERS.map((num) => (
                 <a
