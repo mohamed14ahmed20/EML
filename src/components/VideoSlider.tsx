@@ -1,7 +1,8 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import clsx from 'clsx';
-import { EML_EASE } from '../data/tournament';
+import { useLanguage } from '../hooks/useLanguage';
+import { EML_EASE, TOURNAMENT_COPY } from '../data/tournament';
 import type { VideoSlide } from '../hooks/useVideoSlider';
 import { Bdi } from './Bdi';
 import { VideoPlayer } from './VideoPlayer';
@@ -17,6 +18,11 @@ export function SliderNavControls({
   onPrev: () => void;
   onNext: () => void;
 }) {
+  const { lang, isRtl } = useLanguage();
+  const media = TOURNAMENT_COPY[lang].media;
+  const PrevIcon = isRtl ? ArrowRight : ArrowLeft;
+  const NextIcon = isRtl ? ArrowLeft : ArrowRight;
+
   return (
     <div className="flex items-center gap-4">
       <Bdi className="font-meta-mono text-[var(--muted)]">
@@ -27,18 +33,18 @@ export function SliderNavControls({
         <button
           type="button"
           onClick={onPrev}
-          aria-label="الفيديو السابق"
+          aria-label={media.prevVideo}
           className="w-10 h-10 rounded-full border border-[var(--line)] bg-[var(--ink)] text-[var(--paper)] flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-200 cursor-pointer"
         >
-          <ArrowRight className="w-4 h-4" strokeWidth={2} />
+          <PrevIcon className="w-4 h-4" strokeWidth={2} />
         </button>
         <button
           type="button"
           onClick={onNext}
-          aria-label="الفيديو التالي"
+          aria-label={media.nextVideo}
           className="w-10 h-10 rounded-full border border-[var(--line)] bg-[var(--ink)] text-[var(--paper)] flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-200 cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4" strokeWidth={2} />
+          <NextIcon className="w-4 h-4" strokeWidth={2} />
         </button>
       </div>
     </div>
@@ -61,6 +67,8 @@ export function VideoSlideStage({
   onProgressChange: (ratio: number) => void;
 }) {
   const prefersReduced = useReducedMotion();
+  const { isRtl } = useLanguage();
+  const slideDir = isRtl ? -direction : direction;
 
   return (
     <div className="relative overflow-hidden rounded-[var(--radius)]">
@@ -70,13 +78,13 @@ export function VideoSlideStage({
           initial={
             prefersReduced
               ? { opacity: 1 }
-              : { opacity: 0, x: direction > 0 ? -36 : 36 }
+              : { opacity: 0, x: slideDir > 0 ? 36 : -36 }
           }
           animate={{ opacity: 1, x: 0 }}
           exit={
             prefersReduced
               ? { opacity: 1 }
-              : { opacity: 0, x: direction > 0 ? 36 : -36 }
+              : { opacity: 0, x: slideDir > 0 ? -36 : 36 }
           }
           transition={{ duration: prefersReduced ? 0 : 0.36, ease: EML_EASE }}
         >
@@ -109,6 +117,9 @@ export function VideoPlaylistRail({
   onSelect: (index: number) => void;
   className?: string;
 }) {
+  const { lang } = useLanguage();
+  const secondsUnit = TOURNAMENT_COPY[lang].media.secondsUnit;
+
   return (
     <div className={className}>
       {slides.map((slide, idx) => {
@@ -144,7 +155,7 @@ export function VideoPlaylistRail({
               </div>
 
               <span className="font-meta-ar text-[12px] shrink-0 opacity-75">
-                <Bdi>{slide.durationSeconds}</Bdi> ثانية
+                <Bdi>{slide.durationSeconds}</Bdi> {secondsUnit}
               </span>
             </div>
 

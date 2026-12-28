@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
+import { useLanguage } from '../hooks/useLanguage';
+import { TOURNAMENT_COPY } from '../data/tournament';
 
 interface VideoPlayerProps {
   src: string;
@@ -32,6 +34,9 @@ export function VideoPlayer({
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+
+  const { lang } = useLanguage();
+  const media = TOURNAMENT_COPY[lang].media;
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasStarted, setHasStarted] = useState(autoPlayOnMount);
@@ -210,7 +215,7 @@ export function VideoPlayer({
         <button
           type="button"
           onClick={togglePlay}
-          aria-label="تشغيل الفيديو"
+          aria-label={media.playVideo}
           className="absolute inset-0 z-10 flex items-center justify-center bg-[#131417]/25 transition-colors duration-200 hover:bg-[#131417]/35 cursor-pointer"
         >
           <span className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[var(--accent)] text-[var(--on-accent)] flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
@@ -233,7 +238,7 @@ export function VideoPlayer({
           ref={progressBarRef}
           dir="ltr"
           role="slider"
-          aria-label="شريط التقدم"
+          aria-label={media.seekBar}
           aria-valuemin={0}
           aria-valuemax={Math.round(duration)}
           aria-valuenow={Math.round(currentTime)}
@@ -260,7 +265,7 @@ export function VideoPlayer({
             <button
               type="button"
               onClick={togglePlay}
-              aria-label={isPlaying ? 'إيقاف مؤقت' : 'تشغيل'}
+              aria-label={isPlaying ? media.pause : media.play}
               className="w-7 h-7 flex items-center justify-center rounded text-[var(--paper)] hover:text-[var(--accent)] transition-colors cursor-pointer"
             >
               {isPlaying ? (
@@ -278,7 +283,7 @@ export function VideoPlayer({
             <button
               type="button"
               onClick={toggleMute}
-              aria-label={isMuted ? 'تشغيل الصوت' : 'كتم الصوت'}
+              aria-label={isMuted ? media.unmute : media.mute}
               className="w-7 h-7 flex items-center justify-center rounded text-[var(--paper)]/85 hover:text-[var(--accent)] transition-colors cursor-pointer"
             >
               {isMuted ? (
@@ -302,7 +307,7 @@ export function VideoPlayer({
           <button
             type="button"
             onClick={toggleFullscreen}
-            aria-label={isFullscreen ? 'إنهاء ملء الشاشة' : 'ملء الشاشة'}
+            aria-label={isFullscreen ? media.exitFullscreen : media.fullscreen}
             className="w-7 h-7 flex items-center justify-center rounded text-[var(--paper)]/85 hover:text-[var(--accent)] transition-colors cursor-pointer"
           >
             {isFullscreen ? (

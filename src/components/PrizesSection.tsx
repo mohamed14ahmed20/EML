@@ -1,18 +1,22 @@
 import clsx from 'clsx';
-import { PRIZES } from '../data/tournament';
+import { useLanguage } from '../hooks/useLanguage';
+import { TOURNAMENT_COPY } from '../data/tournament';
 import { Bdi } from './Bdi';
 import { SectionLabel } from './SectionLabel';
 
 export function PrizesSection() {
+  const { lang } = useLanguage();
+  const copy = TOURNAMENT_COPY[lang].prizes;
+
   return (
     <section id="prizes" className="bg-[var(--ink)] section-pad pt-0 md:pt-0">
       <div className="container-shell">
         <div className="mb-10 md:mb-14">
-          <SectionLabel index="004" label="الجوائز" tone="dark" />
+          <SectionLabel index="05" label={copy.label} tone="dark" />
         </div>
 
         <div className="border-t border-[var(--line)]">
-          {PRIZES.map((prize) => (
+          {copy.items.map((prize) => (
             <div
               key={prize.id}
               className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-8 md:py-10 border-b border-[var(--line)] items-baseline"

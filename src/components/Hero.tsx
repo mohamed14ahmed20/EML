@@ -1,9 +1,12 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { EML_EASE } from '../data/tournament';
-import { Bdi } from './Bdi';
+import { useLanguage } from '../hooks/useLanguage';
+import { EML_EASE, TOURNAMENT_COPY } from '../data/tournament';
+import { Bdi, MixedText } from './Bdi';
 
 export function Hero() {
   const prefersReduced = useReducedMotion();
+  const { lang } = useLanguage();
+  const copy = TOURNAMENT_COPY[lang].hero;
 
   return (
     <section className="relative bg-[var(--ink)] overflow-hidden min-h-[clamp(560px,80vh,860px)] flex flex-col justify-between">
@@ -21,14 +24,14 @@ export function Hero() {
         <div className="absolute inset-0 bg-[#131417]/40" />
       </div>
 
-      {/* Top right short line & tournament meta */}
+      {/* Top start short line & tournament meta */}
       <div className="relative z-10 container-shell pt-[108px] md:pt-[124px]">
-        <div className="max-w-[440px]">
+        <div className="max-w-[460px]">
           <p className="font-display font-medium text-[20px] md:text-[24px] leading-[1.45] text-[var(--paper)]">
-            ملعب خماسي، وفريقك، وشهر كامل منافسة.
+            {copy.headline}
           </p>
           <p className="mt-3 font-meta-ar text-[var(--paper)]/75">
-            بطولة خماسي. <Bdi>4</Bdi> فئات. يناير <Bdi>2027</Bdi>.
+            <MixedText parts={copy.metaParts} />
           </p>
         </div>
       </div>

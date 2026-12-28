@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import clsx from 'clsx';
-import { CATEGORIES, EML_EASE } from '../data/tournament';
+import { useLanguage } from '../hooks/useLanguage';
+import { EML_EASE, TOURNAMENT_COPY, type CategoryItem } from '../data/tournament';
 import { Bdi } from './Bdi';
 import { SectionLabel } from './SectionLabel';
 
-function CategoryAgeText({ item }: { item: (typeof CATEGORIES)[number] }) {
+function CategoryAgeText({ item }: { item: CategoryItem }) {
   const { prefix, num1, mid, num2, suffix } = item.ageRangeParts;
   return (
     <>
@@ -21,19 +22,21 @@ function CategoryAgeText({ item }: { item: (typeof CATEGORIES)[number] }) {
 export function CategoriesSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const prefersReduced = useReducedMotion();
-  const active = CATEGORIES[activeIndex];
+  const { lang } = useLanguage();
+  const copy = TOURNAMENT_COPY[lang].categories;
+  const active = copy.items[activeIndex];
 
   return (
     <section id="categories" className="bg-[var(--ink)] section-pad">
       <div className="container-shell">
         <div className="mb-10 md:mb-14">
-          <SectionLabel index="000" label="الفئات" tone="dark" />
+          <SectionLabel index="01" label={copy.label} tone="dark" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Right column (start in RTL): 4 age categories listed large */}
+          {/* Start column: 4 age categories listed large */}
           <div className="md:col-span-7 lg:col-span-7 border-t border-[var(--line)]">
-            {CATEGORIES.map((cat, idx) => {
+            {copy.items.map((cat, idx) => {
               const isActive = idx === activeIndex;
               return (
                 <div
@@ -93,7 +96,7 @@ export function CategoriesSection() {
             })}
           </div>
 
-          {/* Left column (end in RTL): Desktop & Tablet image swap + age range meta */}
+          {/* End column: Desktop & Tablet image swap + age range meta */}
           <div className="hidden md:block md:col-span-5 lg:col-span-5 md:sticky md:top-[104px]">
             <div className="relative aspect-[4/3] w-full md:max-w-[340px] lg:max-w-none ms-auto overflow-hidden rounded-[var(--radius)] bg-[var(--surface)]">
               <AnimatePresence mode="wait">

@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
-import { EML_EASE, RULES, type RuleItem } from '../data/tournament';
+import { useLanguage } from '../hooks/useLanguage';
+import { EML_EASE, TOURNAMENT_COPY, type RuleItem } from '../data/tournament';
 import { MixedText } from './Bdi';
 import { SectionLabel } from './SectionLabel';
 
 export function RulesSection() {
   const [hoveredRule, setHoveredRule] = useState<RuleItem | null>(null);
   const prefersReduced = useReducedMotion();
+  const { lang } = useLanguage();
+  const copy = TOURNAMENT_COPY[lang].rules;
+  const navLogoAlt = TOURNAMENT_COPY[lang].nav.logoAlt;
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -29,16 +33,16 @@ export function RulesSection() {
       >
         <div className="container-shell">
           <div className="mb-10 md:mb-14 flex items-center justify-between gap-4">
-            <SectionLabel index="002" label="نظام البطولة" tone="light" />
+            <SectionLabel index="03" label={copy.label} tone="light" />
             <img
               src="/images/eml-logo.png"
-              alt="EML دوري كبار مصر"
+              alt={navLogoAlt}
               className="h-[40px] md:h-[48px] w-auto block"
             />
           </div>
 
           <div className="border-t border-[var(--line-dark)]">
-            {RULES.map((rule) => (
+            {copy.items.map((rule) => (
               <div
                 key={rule.id}
                 onMouseEnter={() => setHoveredRule(rule)}

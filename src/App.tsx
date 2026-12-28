@@ -10,25 +10,28 @@ import { PrizesSection } from './components/PrizesSection';
 import { RegisterSection } from './components/RegisterSection';
 import { RoadSection } from './components/RoadSection';
 import { RulesSection } from './components/RulesSection';
+import { LanguageProvider } from './context/LanguageContext';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-[var(--ink)] text-[var(--paper)]">
-      <Navbar />
-      <main>
-        <Hero />
-        <PixelFootballer mode="dribble" />
-        <CategoriesSection />
-        <NextEditionSection />
-        <RulesSection />
-        <RoadSection />
-        <PrizesSection />
-        <BestGoalsSection />
-        <OneLineSection />
-        <RegisterSection />
-      </main>
-      <Footer />
-    </div>
+    <LanguageProvider>
+      <div className="min-h-screen bg-[var(--ink)] text-[var(--paper)]">
+        <Navbar />
+        <main>
+          <Hero />
+          <PixelFootballer mode="dribble" />
+          <CategoriesSection />
+          <NextEditionSection />
+          <RulesSection />
+          <RoadSection />
+          <PrizesSection />
+          <BestGoalsSection />
+          <OneLineSection />
+          <RegisterSection />
+        </main>
+        <Footer />
+      </div>
+    </LanguageProvider>
   );
 }
 

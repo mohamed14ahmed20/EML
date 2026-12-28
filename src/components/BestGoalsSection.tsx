@@ -1,4 +1,6 @@
-import { useVideoSlider, type VideoSlide } from '../hooks/useVideoSlider';
+import { useLanguage } from '../hooks/useLanguage';
+import { TOURNAMENT_COPY } from '../data/tournament';
+import { useVideoSlider } from '../hooks/useVideoSlider';
 import { SectionLabel } from './SectionLabel';
 import {
   SliderNavControls,
@@ -6,28 +8,10 @@ import {
   VideoSlideStage,
 } from './VideoSlider';
 
-const GOAL_SLIDES: VideoSlide[] = [
-  {
-    id: 'goals-1',
-    index: '01',
-    title: 'أجمل أهداف البطولة',
-    subtitle: 'لقطات من الملاعب',
-    durationSeconds: 31,
-    src: '/video/EML%20GOALS.mp4',
-    previewTime: 0.5,
-  },
-  {
-    id: 'goals-2',
-    index: '02',
-    title: 'حماس المنافسة والأهداف',
-    subtitle: 'من قلب الماتشات',
-    durationSeconds: 31,
-    src: '/video/EML%20ADV2.mp4',
-    previewTime: 2.0,
-  },
-];
-
 export function BestGoalsSection() {
+  const { lang } = useLanguage();
+  const copy = TOURNAMENT_COPY[lang].bestGoals;
+
   const {
     activeIndex,
     direction,
@@ -39,22 +23,22 @@ export function BestGoalsSection() {
     handleNext,
     handleVideoEnded,
     updateProgress,
-  } = useVideoSlider(GOAL_SLIDES);
+  } = useVideoSlider(copy.slides);
 
   return (
     <section id="goals" className="bg-[var(--surface)] section-pad">
       <div className="container-shell">
         <div className="mb-8 md:mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
           <div>
-            <SectionLabel index="005" label="أجمل الأهداف" tone="dark" />
+            <SectionLabel index="06" label={copy.label} tone="dark" />
             <h2 className="mt-4 font-display font-bold text-[28px] md:text-[38px] leading-[1.2] text-[var(--paper)]">
-              أجمل أهداف البطولة.
+              {copy.heading}
             </h2>
           </div>
 
           <SliderNavControls
             currentIndex={currentSlide.index}
-            total={GOAL_SLIDES.length}
+            total={copy.slides.length}
             onPrev={handlePrev}
             onNext={handleNext}
           />
@@ -70,7 +54,7 @@ export function BestGoalsSection() {
         />
 
         <VideoPlaylistRail
-          slides={GOAL_SLIDES}
+          slides={copy.slides}
           activeIndex={activeIndex}
           progressMap={progressMap}
           onSelect={(idx) => goToSlide(idx, true)}

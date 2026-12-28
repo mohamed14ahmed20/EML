@@ -1,17 +1,21 @@
-import { ROAD_STEPS } from '../data/tournament';
+import { useLanguage } from '../hooks/useLanguage';
+import { TOURNAMENT_COPY } from '../data/tournament';
 import { Bdi, MixedText } from './Bdi';
 import { SectionLabel } from './SectionLabel';
 
 export function RoadSection() {
+  const { lang } = useLanguage();
+  const copy = TOURNAMENT_COPY[lang].road;
+
   return (
     <section className="bg-[var(--ink)] section-pad">
       <div className="container-shell">
         <div className="mb-10 md:mb-14">
-          <SectionLabel index="003" label="طريقك للدرع" tone="dark" />
+          <SectionLabel index="04" label={copy.label} tone="dark" />
         </div>
 
         <div className="border-t border-[var(--line)]">
-          {ROAD_STEPS.map((step) => (
+          {copy.steps.map((step) => (
             <div
               key={step.num}
               className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-7 md:py-9 border-b border-[var(--line)] items-baseline"
